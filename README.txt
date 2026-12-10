@@ -129,11 +129,16 @@ V7: REVIEW FIXES
   Intro videos play on their own; the five lights still follow the scroll.
 - All other videos autoplay and loop: the story car run, "A circuit shaped by
   the land" (now a video) and "After dark" (clean, no effects on top).
-- Engine sound on the intro only. Browsers allow sound only after the first
-  click, tap or key press, so it comes in then. Small mute button, choice remembered.
 - Full view is keyboard only: F to enter, Esc or F to leave. It stays on across
   pages by opening pages in a full-size same-site frame. vercel.json now allows
   this (frame-ancestors 'self', X-Frame-Options SAMEORIGIN).
 - Tickets: new hospitality photo; fan zone is a picture you can click to zoom
   into the stage, food, simulators and big screens.
 - Photos upscaled and sharpened to HD.
+
+V8: FASTER ON PC
+- Engine sound and its button removed (all videos silent).
+- Desktop videos re-encoded at about 3.5 Mbps (was 8.5): about 60% smaller,
+  same look, keyframe every second so they start quickly. Phone versions too.
+- Videos start loading about one screen before they scroll into view.
+- Home page video total: about 26 MB on PC (was 55 MB).

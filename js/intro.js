@@ -125,7 +125,6 @@
       sec.classList.toggle('ij-done', st.progress > 0.97);
     },
   });
-  // Engine sound follows the scene on screen (see app.js for the sound switch).
   const scenes = ['.ij-grid', '.ij-onboard', '.ij-descent', '.ij-arrival'].map(q => $(q));
   scenes.forEach((el, i) => { const v = el.querySelector('video'); if (v) v.preload = i < 2 ? 'auto' : 'metadata'; });
   // Start loading the next scenes once the visitor begins scrolling the intro.

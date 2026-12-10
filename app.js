@@ -155,6 +155,13 @@
     const v = e.target;
     if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
   }), { rootMargin: '150px' }) : null;
+  // Start buffering a video about one screen before it scrolls into view, so it plays on time.
+  const warmIO = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const v = e.target;
+    if (v.preload === 'none') { v.preload = 'auto'; if (v.readyState === 0) v.load(); }
+    warmIO.unobserve(v);
+  }), { rootMargin: '120% 0px' }) : null;
 
   document.querySelectorAll('[data-m]').forEach(e => {
     const f = e.dataset.m, isVideo = /\.mp4$/i.test(f), scrub = 'scrub' in e.dataset;
@@ -174,7 +181,7 @@
       x.setAttribute('muted', '');
       if (!scrub && !reduce) {
         if (inHero) { x.autoplay = true; x.addEventListener('canplay', () => x.play().catch(() => {}), { once: true }); }
-        else if (videoIO && !(useGsap && e.closest('.intro-journey'))) videoIO.observe(x); // the intro plays its own scenes
+        else if (videoIO && !(useGsap && e.closest('.intro-journey'))) { videoIO.observe(x); if (warmIO && x.preload === 'none') warmIO.observe(x); } // the intro plays its own scenes
       }
     } else {
       x.alt = e.dataset.alt || '';
@@ -513,51 +520,6 @@
     spots.forEach((b, i) => b.addEventListener('click', () => { if (tabs[i]) tabs[i].click(); else zoomTo(i); }));
     tabs.forEach((t, i) => t.addEventListener('click', () => zoomTo(i)));
     back.addEventListener('click', () => zoomTo(-1));
-  }
-
-  /* ---------- Engine sound on the home intro ---------- */
-  // Browsers only allow sound after the visitor clicks, taps or presses a key, so
-  // the intro starts muted and the engine sound comes in on that first gesture.
-  // The sound button turns it off (remembered on this device).
-  const audioVids = [...document.querySelectorAll('[data-audio] video')];
-  const introSec = document.querySelector('.intro-journey');
-  if (audioVids.length && introSec) {
-    let want = localStorage.getItem('f1Sound') !== 'off', unlocked = false, introOn = true;
-    B.insertAdjacentHTML('beforeend', '<button type="button" class="sound-btn" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button>');
-    const btn = document.querySelector('.sound-btn'), lab = btn.querySelector('.sound-label');
-    const fade = (v, to) => {
-      if (reduce || !useGsap) { v.volume = to; v.muted = to === 0; return; }
-      if (to > 0) v.muted = false;
-      G.to(v, { volume: to, duration: 0.6, overwrite: true, onComplete: () => { if (to === 0) v.muted = true; } });
-    };
-    const apply = () => {
-      const live = want && unlocked && introOn && !B.classList.contains('fs-framed');
-      const scene = introSec.dataset.scene || 'grid';
-      audioVids.forEach(v => {
-        const mine = live && v.closest('.ij-' + scene);
-        if (mine) { if (v.muted) v.volume = 0; fade(v, 0.7); v.play().catch(() => {}); } else if (!v.muted) fade(v, 0);
-      });
-      const on = want && unlocked;
-      btn.setAttribute('aria-pressed', on);
-      btn.classList.toggle('on', on);
-      lab.textContent = on ? 'Sound on' : want ? 'Tap for sound' : 'Sound off';
-      btn.classList.toggle('hide', !introOn);
-    };
-    const unlock = () => { if (unlocked) return; unlocked = true; apply(); };
-    ['pointerdown', 'keydown', 'touchstart'].forEach(t => window.addEventListener(t, e => { if (!btn.contains(e.target)) unlock(); }, { once: true, passive: true }));
-    btn.addEventListener('click', () => {
-      unlocked = true;
-      want = !(want && btn.classList.contains('on'));
-      localStorage.setItem('f1Sound', want ? 'on' : 'off');
-      apply();
-    });
-    // The intro is very tall, so check how much of the screen it fills, not how much of it is visible.
-    const checkIntro = () => { const r = introSec.getBoundingClientRect(); const on = r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5; if (on !== introOn) { introOn = on; apply(); } };
-    window.addEventListener('scroll', checkIntro, { passive: true });
-    checkIntro();
-    window.addEventListener('f1:scene', apply);
-    window.addEventListener('f1:framed', () => { audioVids.forEach(v => { v.muted = true; }); btn.classList.add('hide'); });
-    apply();
   }
 
   /* ---------- Interactive components ---------- */
