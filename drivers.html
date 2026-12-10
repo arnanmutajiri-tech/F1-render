@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drivers and teams | F1 Render</title>
+<meta name="description" content="Drivers and teams to watch for the Rwanda African Grand Prix, on F1 Render.">
+<meta name="theme-color" content="#07080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-drivers">
+<main id="main">
+
+<header class="hero s">
+  <div data-m="helmet.jpg"></div>
+  <p class="k">2026 grid</p>
+  <h1>Drivers to watch</h1>
+  <p>Nobody knows the lineup for the first Rwanda race yet. These drivers are on the 2026 grid.</p>
+</header>
+
+<section class="drivers-section" id="grid">
+  <div class="section-head">
+    <div><p class="k">The grid</p><h2>Eight to watch</h2></div>
+    <div class="chips" role="group" aria-label="Filter drivers by team" data-filter-group="#driver-grid" data-live="driver-count">
+      <button type="button" data-team="all" aria-pressed="true">All</button>
+      <button type="button" data-team="mclaren" aria-pressed="false">McLaren</button>
+      <button type="button" data-team="redbull" aria-pressed="false">Red Bull</button>
+      <button type="button" data-team="ferrari" aria-pressed="false">Ferrari</button>
+      <button type="button" data-team="mercedes" aria-pressed="false">Mercedes</button>
+    </div>
+  </div>
+  <p id="driver-count" class="sr-only" aria-live="polite"></p>
+  <div class="grid driver-grid" id="driver-grid">
+    <div class="card driver rv t-mclaren" data-team="mclaren"><div data-m="driver-norris.jpg" data-alt="Portrait of Lando Norris"></div><div><h3>Lando Norris</h3><p>McLaren · Britain</p></div></div>
+    <div class="card driver rv t-mclaren" data-team="mclaren"><div data-m="driver-piastri.jpg" data-alt="Portrait of Oscar Piastri"></div><div><h3>Oscar Piastri</h3><p>McLaren · Australia</p></div></div>
+    <div class="card driver rv t-redbull" data-team="redbull"><div data-m="driver-verstappen.jpg" data-alt="Portrait of Max Verstappen"></div><div><h3>Max Verstappen</h3><p>Red Bull · Netherlands</p></div></div>
+    <div class="card driver rv t-redbull" data-team="redbull"><div data-m="driver-hadjar.jpg" data-alt="Photo of Isack Hadjar in a race suit"></div><div><h3>Isack Hadjar</h3><p>Red Bull · France</p></div></div>
+    <div class="card driver rv t-ferrari" data-team="ferrari"><div data-m="driver-leclerc.jpg" data-alt="Portrait of Charles Leclerc"></div><div><h3>Charles Leclerc</h3><p>Ferrari · Monaco</p></div></div>
+    <div class="card driver rv t-ferrari" data-team="ferrari"><div data-m="driver-hamilton.jpg" data-alt="Photo of Lewis Hamilton in a Ferrari race suit"></div><div><h3>Lewis Hamilton</h3><p>Ferrari · Britain</p></div></div>
+    <div class="card driver rv t-mercedes" data-team="mercedes"><div data-m="driver-russell.jpg" data-alt="Portrait of George Russell"></div><div><h3>George Russell</h3><p>Mercedes · Britain</p></div></div>
+    <div class="card driver rv t-mercedes" data-team="mercedes"><div data-m="driver-antonelli.jpg" data-alt="Portrait of Kimi Antonelli"></div><div><h3>Kimi Antonelli</h3><p>Mercedes · Italy</p></div></div>
+  </div>
+</section>
+
+
+<section class="teams-section" id="teams">
+  <span class="wipe" aria-hidden="true"></span>
+  <p class="k">Teams</p>
+  <h2>The cars</h2>
+  <div class="grid team-grid">
+    <div class="card team rv t-ferrari"><div class="w" data-m="team-ferrari.jpg" data-alt="Illustration of a red Ferrari-style car"></div><div><span class="team-no">01</span><h3>Ferrari</h3><p>Maranello, Italy</p></div></div>
+    <div class="card team rv t-mclaren"><div class="w" data-m="team-mclaren.jpg" data-alt="Illustration of a papaya McLaren-style car"></div><div><span class="team-no">02</span><h3>McLaren</h3><p>Woking, Britain</p></div></div>
+    <div class="card team rv t-mercedes"><div class="w" data-m="team-mercedes.jpg" data-alt="Illustration of a silver Mercedes-style car"></div><div><span class="team-no">03</span><h3>Mercedes</h3><p>Brackley, Britain</p></div></div>
+    <div class="card team rv t-redbull"><div class="w" data-m="team-redbull.jpg" data-alt="Illustration of a navy Red Bull-style car"></div><div><span class="team-no">04</span><h3>Red Bull</h3><p>Milton Keynes, Britain</p></div></div>
+    <div class="card team rv t-aston"><div class="w" data-m="team-astonmartin.jpg" data-alt="Illustration of a green Aston Martin-style car"></div><div><span class="team-no">05</span><h3>Aston Martin</h3><p>Silverstone, Britain</p></div></div>
+  </div>
+</section>
+
+<section id="garage">
+  <h2>Garage life</h2>
+  <div class="grid">
+    <div class="card rv"><div class="w" data-m="garage.jpg"></div><div><h3>The garage</h3><p>Mechanics prepare the car between sessions.</p></div></div>
+    <div class="card rv"><div class="w" data-m="pit-wall.jpg"></div><div><h3>The pit wall</h3><p>Engineers read live data every lap.</p></div></div>
+  </div>
+</section>
+
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

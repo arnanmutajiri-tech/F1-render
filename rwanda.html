@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rwanda and track | F1 Render</title>
+<meta name="description" content="Rwanda and the Bugesera circuit: Kigali at night, an interactive 3D circuit and a fan route.">
+<meta name="theme-color" content="#07080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-rwanda">
+<main id="main">
+
+<header class="hero s">
+  <div data-m="hills.jpg"></div>
+  <p class="k">Rwanda</p>
+  <h1>The land of a thousand hills</h1>
+  <p>A fan route from Kigali to the circuit and beyond.</p>
+</header>
+
+<!-- Kigali night: pinned cinematic sequence using media/kigali-night.jpg -->
+<section class="kigali-pin" id="kigali" aria-label="Kigali at night">
+  <div class="kp-media" data-m="kigali-night.jpg" data-eager data-alt="Kigali at night, with the lit dome of the Kigali Convention Centre and light trails on a road"></div>
+  <div class="kp-glow" aria-hidden="true"></div>
+  <div class="kp-streaks" aria-hidden="true"><span class="kp-streak"></span><span class="kp-streak"></span><span class="kp-streak"></span></div>
+  <div class="kp-copy">
+    <div class="kp-line"><p class="k">01 — Kigali after dark</p><h2>A capital<br><span class="red-word">that glows.</span></h2></div>
+    <div class="kp-line"><p class="k">02 — The welcome</p><h2>Land. Unwind.<br>Look up.</h2><p>Kigali's skyline, lit hills and the Convention Centre dome set the scene for race week.</p></div>
+    <div class="kp-line"><p class="k">03 — The road south</p><h2>About 40 km<br><span class="outline-word">to Bugesera.</span></h2><p>The circuit site sits south of the city, next to the new international airport.</p></div>
+  </div>
+  <p class="kp-credit">Kigali night image · media/kigali-night.jpg</p>
+</section>
+
+<section class="track-facts" id="facts">
+  <span class="wipe" aria-hidden="true"></span>
+  <p class="k">The track</p>
+  <h2>Bugesera circuit</h2>
+  <p>A purpose-built circuit to FIA Grade 1 standard, about 40 km south of Kigali next to the new international airport. F1 confirmed the location and the early-2030s timeframe on 13 October 2026.</p>
+  <p>Press coverage since then reports that Carsten Tilke leads the design, with Alex Wurz's firm consulting, and that the interim name is RISE Motordrome. The design is still being finalised, so the figures below may change.</p>
+  <div class="stats">
+    <div class="rv"><span class="num" data-c="40" data-u=" km">0</span>South of Kigali<small>Confirmed by F1</small></div>
+    <div class="rv"><span class="num" data-c="6" data-u=" km">0</span>Lap length, about<small>Unconfirmed estimate</small></div>
+    <div class="rv"><span class="num" data-c="17" data-u="">0</span>Corners<small>Designer target, reported</small></div>
+    <div class="rv"><span class="num" data-c="100000" data-u="">0</span>Spectators, about<small>Planned capacity, reported</small></div>
+  </div>
+</section>
+
+<section class="globe3d" id="world" data-globe data-script="js/rwanda3d.js" aria-labelledby="globe-title">
+  <div class="section-head">
+    <div><p class="k">The world comes to Kigali</p><h2 id="globe-title">Every road leads to Rwanda</h2></div>
+    <p class="section-lede">Flight paths from famous Formula 1 cities to Kigali. Drag the globe to spin it, or pick a city.</p>
+  </div>
+  <div class="globe-wrap">
+    <div class="globe-stage" data-cursor="Spin">
+      <canvas aria-label="Globe with flight paths from Formula 1 cities to Kigali" role="img"></canvas>
+    </div>
+    <aside class="globe-side">
+      <p class="k">Straight-line distance to Kigali</p>
+      <ol class="globe-cities" aria-label="Cities"></ol>
+      <p class="fine">Routes are drawn as great arcs for illustration, not real flight routes.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- Interactive 3D circuit CONCEPT (Three.js). Source: src3d/circuit.js -->
+<section class="circuit3d" id="circuit-3d" data-circuit3d data-script="js/rwanda3d.js" aria-labelledby="circuit-title">
+  <div class="section-head">
+    <div><p class="k">Interactive 3D</p><h2 id="circuit-title">Fly the circuit</h2></div>
+    <p class="concept-banner"><strong>Our vision of Bugesera.</strong> The official layout will be revealed by the organisers.</p>
+  </div>
+  <div class="circuit-wrap">
+    <div class="circuit-stage" data-lenis-prevent data-cursor="Drag">
+      <canvas aria-label="3D view of the circuit" role="img"></canvas>
+      <div class="circuit-fallback" data-m="track-map.jpg" data-alt="Illustrated circuit map, not the official layout"></div>
+      <div class="circuit-controls">
+        <button type="button" class="btn-ghost" data-lap aria-pressed="false">Play guided lap</button>
+        <button type="button" class="btn-ghost" data-overview>Overview</button>
+        <button type="button" class="btn-ghost fs-inline" data-fullscreen=".circuit-wrap" aria-pressed="false"><span aria-hidden="true">⛶</span> <span class="fs-label">Full view</span></button>
+      </div>
+    </div>
+    <aside class="circuit-side">
+      <div class="circuit-panel" aria-live="polite"><p class="k">Overview</p><h3>Bugesera circuit</h3><p>Select a numbered point, or play the guided lap. On a computer, drag to orbit and scroll inside the view to zoom.</p></div>
+      <ol class="circuit-features" aria-label="Circuit features"></ol>
+    </aside>
+  </div>
+  <p class="fine">Terrain, heights, corner positions, grandstands and the lake are illustrative. The real layout will be published by the organisers.</p>
+</section>
+
+<section id="map">
+  <p class="k">Layout</p>
+  <h2>Circuit map</h2>
+  <div class="zoom-wrap"><div data-m="track-map.jpg" class="zoom-in map-ratio" data-alt="Illustrated circuit map"></div></div>
+  <p class="fine">Illustrative only, not the official layout.</p>
+</section>
+
+<section id="route">
+  <p class="k">Fan route</p>
+  <h2>Kigali and beyond</h2>
+  <div class="grid">
+    <div class="card rv"><div class="w" data-m="kigali-night.jpg" data-alt="Kigali skyline at night"></div><div><h3>1. Kigali</h3><p>Land at the capital and see the skyline.</p></div></div>
+    <div class="card rv"><div class="w" data-m="track-aerial.jpg" data-alt="Aerial view of a circuit in green hills"></div><div><h3>2. Bugesera</h3><p>The circuit, about 40 km south.</p></div></div>
+    <div class="card rv"><div class="w" data-m="volcanoes.jpg" data-alt="Volcanoes rising above green farmland"></div><div><h3>3. Volcanoes National Park</h3><p>Mountain scenery in the north.</p></div></div>
+    <div class="card rv"><div class="w" data-m="kivu.jpg" data-alt="Lake Kivu shoreline"></div><div><h3>4. Lake Kivu</h3><p>Lakeside rest in the west.</p></div></div>
+  </div>
+</section>
+
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race calendar | F1 Render</title>
+<meta name="description" content="F1 Render race calendar and timeline for the Rwanda African Grand Prix.">
+<meta name="theme-color" content="#07080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-calendar">
+<main id="main">
+
+<header class="hero s">
+  <div data-m="car-rwanda.jpg"></div>
+  <p class="k">Calendar</p>
+  <h1>Road to the grid</h1>
+  <p>One race a year, for 10 years. The first date depends on the circuit being finished.</p>
+</header>
+
+<section class="timeline-section" id="timeline">
+  <div class="section-head"><div><p class="k">Timeline</p><h2>From deal to grid</h2></div>
+    <ul class="legend" aria-label="Status labels"><li><span class="tag tag-confirmed">Confirmed</span></li><li><span class="tag tag-reported">Reported</span></li><li><span class="tag tag-concept">Concept</span></li></ul></div>
+  <div class="tl-wrap">
+    <span class="tl-line" aria-hidden="true"><i></i></span>
+    <ul class="tl">
+      <li class="rv"><span class="tl-year" aria-hidden="true">2026</span><b>13 October 2026</b><span class="tag tag-confirmed">Confirmed</span><p>F1 announces a 10-year agreement for the Formula 1 African Grand Prix, presented by Visit Rwanda, at a launch in Kigali.</p></li>
+      <li class="rv"><span class="tl-year" aria-hidden="true">2028</span><b>Early 2028</b><span class="tag tag-reported">Reported</span><p>The new international airport at Bugesera is expected to open. It sits a few kilometres from the circuit site.</p></li>
+      <li class="rv"><span class="tl-year" aria-hidden="true">2030</span><b>2030</b><span class="tag tag-reported">Reported</span><p>Earliest possible first race, as reported by ABC News. Not an official date.</p></li>
+      <li class="rv"><span class="tl-year" aria-hidden="true">203X</span><b>Early 2030s</b><span class="tag tag-confirmed">Confirmed timeframe</span><p>Circuit completed. F1 says the first race follows once it is ready, expected early in the next decade.</p></li>
+      <li class="rv"><span class="tl-year" aria-hidden="true">×10</span><b>10 seasons</b><span class="tag tag-confirmed">Confirmed</span><p>The race is held annually for the length of the agreement.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="lights-out" id="lights" aria-label="Start lights sequence">
+  <div class="lights-inner">
+    <p class="k">Race start</p>
+    <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="lights-msg">Lights out<span>and away we go</span></p>
+  </div>
+</section>
+
+<section class="band">
+  <div data-m="car-red-side.jpg" data-s=".05"></div>
+  <div class="feature-copy"><p class="k">One race a year</p><h2>Ten seasons</h2><p>A decade of racing in Rwanda, once the circuit is ready.</p></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Friday · Saturday · Sunday · Lights out · Ten seasons · </span><span>Friday · Saturday · Sunday · Lights out · Ten seasons · </span></div></div>
+
+<section class="weekend-section" id="weekend">
+  <p class="k">Race weekend</p>
+  <h2>Three days in Bugesera</h2>
+  <div class="tabs" data-tabs>
+    <div class="tablist" role="tablist" aria-label="Race weekend days">
+      <button type="button" role="tab" id="tab-fri" aria-controls="panel-fri">Friday</button>
+      <button type="button" role="tab" id="tab-sat" aria-controls="panel-sat">Saturday</button>
+      <button type="button" role="tab" id="tab-sun" aria-controls="panel-sun">Sunday</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-fri" aria-labelledby="tab-fri" tabindex="0">
+      <div class="card"><div><span class="day-no">FRI</span><h3>Practice &amp; fan zone</h3><p>Practice sessions and fan zone opens.</p></div></div>
+      <div class="card"><div><span class="day-no">Evening</span><h3>Kigali nights</h3><p>City events and music after the track goes quiet.</p></div></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-sat" aria-labelledby="tab-sat" tabindex="0" hidden>
+      <div class="card"><div><span class="day-no">SAT</span><h3>Qualifying</h3><p>Qualifying under the hills.</p></div></div>
+      <div class="card"><div><span class="day-no">All day</span><h3>Fan hill</h3><p>Simulators, big screens and local food on the hillside.</p></div></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-sun" aria-labelledby="tab-sun" tabindex="0" hidden>
+      <div class="card"><div><span class="day-no">SUN</span><h3>Race day</h3><p>Race day. Lights out.</p></div></div>
+      <div class="card"><div><span class="day-no">After</span><h3>Podium &amp; celebration</h3><p>A closing celebration for fans at the circuit.</p></div></div>
+    </div>
+  </div>
+  <p class="fine">Session times will be confirmed once the race joins the calendar.</p>
+</section>
+
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
