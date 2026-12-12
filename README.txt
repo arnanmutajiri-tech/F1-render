@@ -142,3 +142,10 @@ V8: FASTER ON PC
   same look, keyframe every second so they start quickly. Phone versions too.
 - Videos start loading about one screen before they scroll into view.
 - Home page video total: about 26 MB on PC (was 55 MB).
+
+OFFLINE (PWA, Dec 2026)
+- sw.js saves every page, script, 3D file and picture on the first visit, and the
+  videos for the visitor's screen size a few seconds later, so the site works with
+  no internet and can be installed as an app (manifest.webmanifest, media/icons/).
+- After changing any file, regenerate sw.js (generator kept in the project files:
+  f1-render/tools/f1gensw.py) so visitors get the update.
