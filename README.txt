@@ -1,5 +1,5 @@
 F1 Render — 3D cinematic upgrade
-================================
+=========================
 
 An unofficial fan concept about the Formula 1 African Grand Prix in Rwanda.
 Not affiliated with Formula 1, the FIA or Visit Rwanda.
@@ -149,3 +149,8 @@ OFFLINE (PWA, Dec 2026)
   no internet and can be installed as an app (manifest.webmanifest, media/icons/).
 - After changing any file, regenerate sw.js (generator kept in the project files:
   f1-render/tools/f1gensw.py) so visitors get the update.
+
+V9: NEW HD VIDEOS
+- Home hero (Kigali at blue hour) and "When the lights come on" (night car)
+  replaced with Arnan's new 1080p clips, made into seamless loops (end fades
+  into start). Lighter than before: about 1-2 MB each on PC.

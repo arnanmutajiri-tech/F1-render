@@ -586,3 +586,4 @@ dialog.report::backdrop{background:#0009;-webkit-backdrop-filter:blur(6px);backd
 .fz-back[hidden]{display:none}
 @media(max-width:800px){.fz-spot{width:34px;height:34px;margin:-17px 0 0 -17px}.fz-label{right:16px;bottom:60px;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.fz-pan{transition:none}.fz-explorer .fz-img img{animation:none}}
+.night-media video{object-position:72% 50%}
