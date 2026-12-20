@@ -165,3 +165,13 @@ V10: FAN HUB, ROUND 1
   (2026 rules: overtake mode, boost, active aero; points; flags; pit stops).
   Language is remembered; ?lang=rw|en|fr in the link opens that language.
 - Nav labels shortened (Drivers, Tickets) so 7 menus fit on laptops.
+
+V11: FAN HUB, ROUND 2
+- tracker.html + js/tracker.js: build tracker from the bid (Dec 2024) to the first
+  race, each step tagged Confirmed / Reported / Coming up. Edit MILESTONES and
+  CHECKED in js/tracker.js when news comes in.
+- board.html + js/board.js: local board (stay, guides, transport, food, volunteers).
+  The "List your business" form opens the visitor's email app addressed to the
+  site owner. Add approved listings to LISTINGS in js/board.js.
+- passport.html + js/passport.js: 8 stamps (Rwanda places + F1 questions), saved
+  on the device; downloadable PNG fan card once all are collected.

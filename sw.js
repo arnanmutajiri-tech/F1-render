@@ -1,30 +1,36 @@
 /* F1 Render service worker. Generated: do not edit the lists by hand.
    Pages, scripts, 3D and pictures are saved on the first visit; the videos for
    the visitor's screen size are saved a little later, so the site works offline. */
-var VERSION = '8d84bc2bd1';
+var VERSION = '299ea7cb15';
 var CORE = 'f1-core-' + VERSION;
 var VIDEO = 'f1-video-' + VERSION;
 var CORE_FILES = [
 "./",
 "app.js",
+"board.html",
 "calendar.html",
 "drivers.html",
 "favicon.svg",
 "index.html",
 "learn.html",
 "manifest.webmanifest",
+"passport.html",
 "plan.html",
 "rwanda.html",
 "style.css",
 "tickets.html",
+"tracker.html",
 "watch.html",
+"js/board.js",
 "js/car3d.js",
 "js/circuit3d.js",
 "js/intro.js",
 "js/learn.js",
+"js/passport.js",
 "js/plan.js",
 "js/pwa.js",
 "js/rwanda3d.js",
+"js/tracker.js",
 "js/watch.js",
 "media/car-front.jpg",
 "media/car-red-side.jpg",

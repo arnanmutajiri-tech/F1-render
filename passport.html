@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fan passport | F1 Render</title>
+<meta name="description" content="Collect stamps from Kigali to the Bugesera circuit, answer F1 questions and download your Rwanda Grand Prix fan card.">
+<meta name="theme-color" content="#07080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="media/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="F1 Render">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-passport">
+<main id="main">
+
+<header class="hero s">
+  <div data-m="car-rwanda.jpg" data-alt="A race car in front of Rwandan hills"></div>
+  <p class="k">Fan hub · Fan passport</p>
+  <h1>Your fan <span class="red-word">passport</span></h1>
+  <p>Answer a question at each stop to earn its stamp. Collect them all to unlock your Rwanda Grand Prix fan card.</p>
+</header>
+
+<section class="learn-sec" id="stamps" aria-labelledby="pp-title">
+  <div class="section-head"><div><p class="k">Stamps <span id="pp-count">0</span> / <span id="pp-total">8</span></p><h2 id="pp-title">Collect them all</h2></div>
+    <button type="button" class="btn-ghost" id="pp-reset">Start again</button></div>
+  <div class="pp-grid" id="pp-grid"></div>
+</section>
+
+<dialog class="pp-dialog" id="pp-dialog" aria-labelledby="pp-q-title" data-lenis-prevent>
+  <form method="dialog" class="pp-q" id="pp-q">
+    <p class="k" id="pp-q-place"></p>
+    <h2 id="pp-q-title" class="no-split"></h2>
+    <div class="pp-answers" id="pp-answers"></div>
+    <p class="pp-feedback" id="pp-feedback" aria-live="polite"></p>
+    <button type="button" class="btn-ghost" id="pp-close">Close</button>
+  </form>
+</dialog>
+
+<section class="learn-sec learn-alt" id="card" aria-labelledby="pp-card-title">
+  <div class="split learn-split">
+    <div><p class="k">Reward</p><h2 id="pp-card-title">Your fan card</h2>
+      <p id="pp-card-state">Collect all the stamps to unlock your card.</p>
+      <label class="pp-name">Name on your card <input id="pp-name" maxlength="24" autocomplete="nickname" placeholder="Your name"></label>
+      <div class="hero-actions"><button type="button" class="btn" id="pp-download" disabled>Download my card</button></div>
+      <p class="fine">Your stamps and name stay on this device only.</p></div>
+    <canvas class="pp-canvas" id="pp-canvas" width="1080" height="1350" aria-label="Preview of your fan card"></canvas>
+  </div>
+</section>
+
+</main>
+<script src="js/passport.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+<script src="js/pwa.js" defer></script>
+</body>
+</html>
