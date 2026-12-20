@@ -154,3 +154,14 @@ V9: NEW HD VIDEOS
 - Home hero (Kigali at blue hour) and "When the lights come on" (night car)
   replaced with Arnan's new 1080p clips, made into seamless loops (end fades
   into start). Lighter than before: about 1-2 MB each on PC.
+
+V10: FAN HUB, ROUND 1
+- New "Fan hub" menu.
+- plan.html + js/plan.js: Race Weekend Planner (origin, nights, style, add-ons:
+  gorillas, Akagera, Lake Kivu, Kigali day). Builds a day-by-day plan, budget
+  ranges (estimates), visa and flight notes; download as .txt, share link.
+  Official fees in js/plan.js are dated with sources: update them when they change.
+- learn.html + js/learn.js: "What is F1?" in Kinyarwanda, English and French
+  (2026 rules: overtake mode, boost, active aero; points; flags; pit stops).
+  Language is remembered; ?lang=rw|en|fr in the link opens that language.
+- Nav labels shortened (Drivers, Tickets) so 7 menus fit on laptops.

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race Weekend Planner | F1 Render</title>
+<meta name="description" content="Plan your Rwanda Grand Prix trip: visa, flights, getting to the Bugesera circuit, where to stay, budget estimates and add-ons like gorillas, Akagera and Lake Kivu.">
+<meta name="theme-color" content="#07080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="media/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="F1 Render">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-plan">
+<main id="main">
+
+<header class="hero s">
+  <div data-m="track-aerial.jpg" data-alt="Aerial view of a race circuit in green hills"></div>
+  <p class="k">Fan hub · Race Weekend Planner</p>
+  <h1>Plan your <span class="red-word">race weekend</span></h1>
+  <p>Tell us where you come from, how long you stay and how you like to travel. Get a day-by-day plan for the Rwanda Grand Prix and the best of Rwanda around it.</p>
+</header>
+
+<section class="planner" id="planner" aria-labelledby="pl-title">
+  <div class="section-head"><div><p class="k">Step 1</p><h2 id="pl-title">Your trip</h2></div>
+    <p class="section-lede">The race date is not set yet (first race expected in the early 2030s). This plan works for any race weekend.</p></div>
+
+  <form class="pl-form" id="pl-form" novalidate>
+    <fieldset class="pl-field">
+      <legend>Where are you travelling from?</legend>
+      <select id="pl-from" name="from" aria-label="Where you travel from">
+        <option value="rw">Inside Rwanda</option>
+        <option value="eac">East Africa (Kenya, Uganda, Tanzania, Burundi, DR Congo, South Sudan, Somalia)</option>
+        <option value="af" selected>Rest of Africa</option>
+        <option value="eu">Europe</option>
+        <option value="me">Middle East and Asia</option>
+        <option value="am">The Americas</option>
+        <option value="oc">Oceania</option>
+      </select>
+      <label class="pl-check"><input type="checkbox" id="pl-cw" name="cw"> My country is in the Commonwealth or La Francophonie</label>
+    </fieldset>
+
+    <fieldset class="pl-field">
+      <legend>How many nights in Rwanda? <output id="pl-nights-out" for="pl-nights">5</output></legend>
+      <input type="range" id="pl-nights" name="nights" min="4" max="12" value="5" aria-describedby="pl-nights-help">
+      <p class="fine" id="pl-nights-help">4 nights covers arriving on Thursday, the whole race weekend and flying home on Monday.</p>
+    </fieldset>
+
+    <fieldset class="pl-field">
+      <legend>Travel style</legend>
+      <div class="chips pl-style" role="radiogroup" aria-label="Travel style">
+        <button type="button" role="radio" aria-checked="false" data-style="budget">Budget</button>
+        <button type="button" role="radio" aria-checked="true" data-style="comfort">Comfort</button>
+        <button type="button" role="radio" aria-checked="false" data-style="luxury">Luxury</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="pl-field">
+      <legend>Add the best of Rwanda</legend>
+      <div class="pl-extras">
+        <label class="pl-extra"><input type="checkbox" name="x" value="gorillas"><span data-m="volcanoes.jpg" data-alt=""></span><b>Mountain gorillas</b><small>Volcanoes National Park · 1 to 2 days</small></label>
+        <label class="pl-extra"><input type="checkbox" name="x" value="akagera"><span data-m="hills.jpg" data-alt=""></span><b>Akagera safari</b><small>Lions, elephants, rhinos · 1 day</small></label>
+        <label class="pl-extra"><input type="checkbox" name="x" value="kivu"><span data-m="kivu.jpg" data-alt=""></span><b>Lake Kivu</b><small>Beaches at Rubavu · 2 days</small></label>
+        <label class="pl-extra"><input type="checkbox" name="x" value="kigali" checked><span data-m="kigali-night.jpg" data-alt=""></span><b>Kigali city day</b><small>Memorial, markets, food · 1 day</small></label>
+      </div>
+    </fieldset>
+  </form>
+</section>
+
+<section class="pl-result" id="plan" aria-labelledby="plan-title" aria-live="polite">
+  <div class="section-head"><div><p class="k">Step 2</p><h2 id="plan-title">Your plan</h2></div>
+    <div class="hero-actions"><button type="button" class="btn" id="pl-save">Download my plan</button><button type="button" class="btn-ghost" id="pl-share">Copy link</button></div></div>
+  <p class="pl-warn" id="pl-warn" hidden></p>
+  <div class="pl-grid">
+    <ol class="pl-days" id="pl-days"></ol>
+    <aside class="pl-side">
+      <div class="pl-box"><h3>Budget per person</h3><p class="pl-total" id="pl-total"></p><ul class="pl-lines" id="pl-lines"></ul><p class="fine">Estimates in US dollars for planning only, without flights or race tickets (not on sale yet). Real prices change, so check before you book.</p></div>
+      <div class="pl-box"><h3>Visa</h3><p id="pl-visa"></p></div>
+      <div class="pl-box"><h3>Flights</h3><p id="pl-fly"></p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="pl-getthere" id="circuit" aria-labelledby="gt-title">
+  <div class="section-head"><div><p class="k">Race days</p><h2 id="gt-title">Getting to the circuit</h2></div>
+    <p class="section-lede">The circuit is planned in Bugesera, about 40 km south of Kigali, next to the new international airport.</p></div>
+  <div class="grid pl-ways">
+    <div class="card pl-way"><h3>Race shuttle</h3><p>Big races usually run official shuttles from the city. None are announced for Rwanda yet, so watch this page.</p><span class="tag">Expected</span></div>
+    <div class="card pl-way"><h3>Bus</h3><p>Buses run from Kigali to Nyamata in Bugesera today. The cheapest way, but expect queues on race day.</p><span class="tag">Available today</span></div>
+    <div class="card pl-way"><h3>Taxi or private driver</h3><p>Easiest with a group. Agree the price before you go and leave early: roads will be busy.</p><span class="tag">Available today</span></div>
+    <div class="card pl-way"><h3>Moto taxi</h3><p>Fast in Kigali traffic. Always wear the helmet the driver gives you. Fine for short trips, tiring for the full ride.</p><span class="tag">Available today</span></div>
+  </div>
+  <p class="fine">Road time from central Kigali is roughly an hour without race traffic (estimate). Bugesera International Airport is expected to open around 2028.</p>
+</section>
+
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+<script src="js/pwa.js" defer></script>
+<script src="js/plan.js"></script>
+</body>
+</html>

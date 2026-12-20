@@ -19,18 +19,19 @@
   const L = [
     ['index.html', 'Home', [['#car', '3D car'], ['#story', 'The story'], ['#machine', 'The machine'], ['#night', 'Kigali night'], ['#founder', 'Founder']]],
     ['calendar.html', 'Calendar', [['#timeline', 'Timeline'], ['#lights', 'Lights out'], ['#weekend', 'Race weekend']]],
-    ['drivers.html', 'Drivers & teams', [['#grid', 'Driver grid'], ['#teams', 'Teams'], ['#garage', 'Garage life']]],
-    ['tickets.html', 'Tickets & fan zone', [['#seats', 'Where you could sit'], ['#buy', 'Where to buy'], ['#food', 'Food delivery'], ['#fanzone', 'Fan zone'], ['#join', 'Fan list']]],
+    ['drivers.html', 'Drivers', [['#grid', 'Driver grid'], ['#teams', 'Teams'], ['#garage', 'Garage life']]],
+    ['tickets.html', 'Tickets', [['#seats', 'Where you could sit'], ['#buy', 'Where to buy'], ['#food', 'Food delivery'], ['#fanzone', 'Fan zone'], ['#join', 'Fan list']]],
     ['watch.html', 'Watch', [['#next', 'Next race'], ['#season', '2027 calendar'], ['#where', 'Where to follow'], ['#screens', 'Race-day screens']]],
+    ['plan.html', 'Fan hub', [['plan.html#planner', 'Weekend planner'], ['plan.html#circuit', 'Getting to the circuit'], ['learn.html', 'What is F1? · Kinyarwanda']]],
     ['rwanda.html', 'Rwanda & track', [['#kigali', 'Kigali at night'], ['#facts', 'Track facts'], ['#world', 'Globe: road to Kigali'], ['#circuit-3d', '3D circuit'], ['#map', 'Circuit map'], ['#route', 'Fan route']]]
   ];
   // Each top link has a small button that opens a drop-down of that page's sections.
   const navItem = (l, i) => {
-    const here = l[0] === P;
-    return `<span class="nav-item"><a href="${l[0]}"${here ? ' class="on" aria-current="page"' : ''}>${l[1]}</a>` +
+    const here = l[0] === P || (l[0] === 'plan.html' && P === 'learn.html');
+    return `<span class="nav-item"><a href="${l[0]}"${here ? ' class="on"' + (l[0] === P ? ' aria-current="page"' : '') : ''}>${l[1]}</a>` +
       `<button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-${i}" aria-label="${l[1]}: sections"><span aria-hidden="true"></span></button>` +
       `<span class="dd" id="dd-${i}" data-lenis-prevent><b class="dd-head">${l[1]}</b>` +
-      l[2].map(s => `<a href="${here ? '' : l[0]}${s[0]}">${s[1]}</a>`).join('') + '</span></span>';
+      l[2].map(s => `<a href="${s[0].includes('.html') ? s[0] : (here ? '' : l[0]) + s[0]}">${s[1]}</a>`).join('') + '</span></span>';
   };
   const main = document.querySelector('main');
   if (main) { if (!main.id) main.id = 'main'; main.setAttribute('tabindex', '-1'); }
