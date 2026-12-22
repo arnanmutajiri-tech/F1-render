@@ -1,7 +1,7 @@
 /* F1 Render service worker. Generated: do not edit the lists by hand.
    Pages, scripts, 3D and pictures are saved on the first visit; the videos for
    the visitor's screen size are saved a little later, so the site works offline. */
-var VERSION = '2e4f1a8afd';
+var VERSION = 'e4f0976af0';
 var CORE = 'f1-core-' + VERSION;
 var VIDEO = 'f1-video-' + VERSION;
 var CORE_FILES = [
