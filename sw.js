@@ -1,7 +1,7 @@
 /* F1 Render service worker. Generated: do not edit the lists by hand.
    Pages, scripts, 3D and pictures are saved on the first visit; the videos for
    the visitor's screen size are saved a little later, so the site works offline. */
-var VERSION = '299ea7cb15';
+var VERSION = '2e4f1a8afd';
 var CORE = 'f1-core-' + VERSION;
 var VIDEO = 'f1-video-' + VERSION;
 var CORE_FILES = [
@@ -61,6 +61,7 @@ var CORE_FILES = [
 "media/poster-intro-descent.jpg",
 "media/poster-intro-grid.jpg",
 "media/poster-intro-onboard.jpg",
+"media/poster-race-start.jpg",
 "media/team-astonmartin.jpg",
 "media/team-ferrari.jpg",
 "media/team-mclaren.jpg",
@@ -78,8 +79,8 @@ var CORE_FILES = [
 "vendor/gsap.min.js",
 "vendor/lenis.min.js"
 ];
-var VIDEOS_BIG = ["media/hero-car.mp4", "media/hero-kigali.mp4", "media/hero-night-car.mp4", "media/intro-arrival.mp4", "media/intro-descent.mp4", "media/intro-grid.mp4", "media/intro-onboard.mp4"];
-var VIDEOS_SMALL = ["media/hero-car-m.mp4", "media/hero-kigali-m.mp4", "media/hero-night-car-m.mp4", "media/intro-arrival-m.mp4", "media/intro-descent-m.mp4", "media/intro-grid-m.mp4", "media/intro-onboard-m.mp4"];
+var VIDEOS_BIG = ["media/hero-car.mp4", "media/hero-kigali.mp4", "media/hero-night-car.mp4", "media/intro-arrival.mp4", "media/intro-descent.mp4", "media/intro-grid.mp4", "media/intro-onboard.mp4", "media/race-start.mp4"];
+var VIDEOS_SMALL = ["media/hero-car-m.mp4", "media/hero-kigali-m.mp4", "media/hero-night-car-m.mp4", "media/intro-arrival-m.mp4", "media/intro-descent-m.mp4", "media/intro-grid-m.mp4", "media/intro-onboard-m.mp4", "media/race-start-m.mp4"];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CORE).then(function(c){ return c.addAll(CORE_FILES); }).then(function(){ return self.skipWaiting(); }));
