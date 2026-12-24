@@ -1,3 +1,12 @@
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:900;font-display:swap;src:url(fonts/barlow-condensed-latin-900-normal.woff2) format('woff2')}
 :root{--r:#ed1734;--k:#07080a;--panel:#111318;--muted:#a8adb5;--line:#292d34;--white:#f5f6f7;--ease:cubic-bezier(.2,.75,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}body{background:var(--k);color:var(--white);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 h1,h2,h3,nav a,.btn,.num,.k,.hero-index,.band-mark,.machine-index{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.045em;font-weight:800}h1{font-size:clamp(4.3rem,14vw,12rem);line-height:.78;letter-spacing:-.035em}h2{font-size:clamp(2.4rem,7vw,6.2rem);line-height:.91;margin-bottom:1.2rem;letter-spacing:-.02em}h3{font-size:1.5rem}p{color:#c3c7ce;max-width:60ch;margin-bottom:.85rem}.k{color:var(--r);font-size:1rem;letter-spacing:.16em}.outline-word{-webkit-text-stroke:1px #e8e9eb;color:transparent}.red-word{color:var(--r)}
