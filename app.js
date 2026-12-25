@@ -38,7 +38,7 @@
   B.insertAdjacentHTML('afterbegin',
     '<a class="skip-link" href="#main">Skip to content</a>' +
     '<div id="scroll-progress" aria-hidden="true"></div>' +
-    '<nav class="site-nav" aria-label="Main navigation"><a class="brand" href="index.html" aria-label="F1 Render home"><b>F1 <i>RENDER</i></b><small>Rwanda GP</small></a><div class="nav-links">' +
+    '<nav class="site-nav" aria-label="Main navigation"><a class="brand" href="index.html" aria-label="F1 Render home"><b>F1 <i>RENDER</i></b><small>Rwanda GP</small></a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i></i><i></i></button><div class="nav-links" id="nav-links" data-lenis-prevent>' +
     L.map(navItem).join('') +
     '</div></nav>');
   B.insertAdjacentHTML('beforeend',
@@ -81,6 +81,18 @@
 
   /* ---------- Drop-down menus ---------- */
   const ddItems = [...navEl.querySelectorAll('.nav-item')];
+  // Phones: one Menu button opens every page in a list; the small arrows open that page's sections.
+  const menuBtn = navEl.querySelector('.menu-btn');
+  const setMenu = on => {
+    navEl.classList.toggle('menu-open', on); menuBtn.setAttribute('aria-expanded', on);
+    if (lenis) lenis[on ? 'stop' : 'start']();
+    if (!on) closeAll();
+  };
+  menuBtn.addEventListener('click', () => setMenu(!navEl.classList.contains('menu-open')));
+  navEl.addEventListener('click', e => { if (e.target.closest('a') && navEl.classList.contains('menu-open')) { setMenu(false); document.activeElement.blur(); } }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && navEl.classList.contains('menu-open') && !navEl.querySelector('.nav-item.open')) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener('pointerdown', e => { if (navEl.classList.contains('menu-open') && !navEl.contains(e.target)) setMenu(false); });
+  matchMedia('(max-width: 800px)').addEventListener('change', () => setMenu(false));
   const closeAll = except => ddItems.forEach(it => { if (it !== except) { it.classList.remove('open'); it.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); } });
   ddItems.forEach(it => {
     const btn = it.querySelector('.dd-btn'), links = [...it.querySelectorAll('.dd a')];
@@ -361,7 +373,8 @@
     const active = Math.min(caps.length - 1, Math.floor(p * caps.length * 0.999));
     caps.forEach((c, i) => c.classList.toggle('on', i === active));
   };
-  let queued = false, lastY = scrollY;
+  let queued = false, lastY = scrollY, goingUp = false, upY = scrollY;
+  const coarse = matchMedia('(pointer: coarse)').matches;
   const update = () => {
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
@@ -370,13 +383,15 @@
       navEl.classList.toggle('scrolled', scrollY > 40);
       // Sticky nav: slides away while you scroll down, comes back as soon as you scroll up.
       const dy = scrollY - lastY;
-      const busy = navEl.contains(document.activeElement) || navEl.querySelector('.nav-item.open');
+      const busy = navEl.contains(document.activeElement) || navEl.querySelector('.nav-item.open') || navEl.classList.contains('menu-open');
       if (scrollY < 120 || dy < -4 || busy) navEl.classList.remove('nav-hidden');
       else if (dy > 6) { navEl.classList.add('nav-hidden'); closeAll(); }
       lastY = scrollY;
     }
     // Back-to-top button: appears after the first screen, its ring fills with progress.
-    backTop.classList.toggle('show', scrollY > innerHeight * 0.8);
+    // On touch screens it waits until you scroll back up, so it never covers the words you are reading.
+    if (Math.abs(scrollY - upY) > 6) { goingUp = scrollY < upY; upY = scrollY; }
+    backTop.classList.toggle('show', scrollY > innerHeight * 0.8 && (!coarse || goingUp));
     btRing.style.strokeDashoffset = (RING * (1 - p)).toFixed(1);
     if (useGsap || reduce) return;
     // Fallback path without GSAP.

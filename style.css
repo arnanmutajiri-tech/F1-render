@@ -733,3 +733,29 @@ dialog.report::backdrop{background:#0009;-webkit-backdrop-filter:blur(6px);backd
 .pp-name input{min-width:0;width:100%;font:500 1rem Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--white);background:#07080a;border:1px solid #ffffff33;padding:12px 14px}
 .pp-canvas{width:100%;max-width:440px;height:auto;justify-self:center;box-shadow:0 30px 80px #000a;border:1px solid var(--line)}
 #pp-download:disabled{opacity:.4;cursor:not-allowed}
+
+/* ===== Phones: one Menu button instead of a strip of tabs that runs off the screen ===== */
+.menu-btn{display:none}
+@media(max-width:800px){
+  .site-nav,.site-nav.scrolled{flex-direction:row;align-items:center;justify-content:space-between;padding:8px 4vw}
+  .menu-btn{display:block;position:relative;width:46px;height:46px;flex:none;border:1px solid #ffffff24;border-radius:50%;background:#ffffff0d;color:#fff;cursor:pointer;touch-action:manipulation}
+  .menu-btn i{position:absolute;left:13px;width:18px;height:2px;background:currentColor;transition:transform .3s var(--ease)}
+  .menu-btn i:first-child{top:18px}.menu-btn i:last-child{top:25px}
+  .menu-open .menu-btn i:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .menu-btn i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .site-nav .nav-links{position:absolute;top:100%;left:0;right:0;width:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:6px 4vw 22px;max-height:calc(100vh - 62px);max-height:calc(100dvh - 62px);overflow:auto;overscroll-behavior:contain;background:#090a0df7;border-bottom:2px solid var(--r);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .35s var(--ease),visibility 0s .35s}
+  .site-nav.menu-open .nav-links{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s var(--ease)}
+  .site-nav.menu-open{transform:none}
+  .site-nav .nav-item{display:grid;grid-template-columns:1fr 52px;gap:0;border-bottom:1px solid #ffffff14}
+  .site-nav .nav-item>a{padding:14px 0;font-size:1.35rem}.site-nav .nav-item>a:after{display:none}.site-nav .nav-item>a.on{color:var(--r)}
+  .site-nav .dd-btn{width:52px;height:52px}
+  .site-nav .dd{display:none;position:static;grid-column:1/-1;width:auto;max-height:none;padding:0 0 10px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none}
+  .site-nav .nav-item.open>.dd{display:flex}.site-nav .dd-head{display:none}
+  .foot-links a,.foot-links .report-open{padding-block:10px}
+}
+/* fingers: small controls get a full-size touch area, and typing never zooms the page */
+@media(pointer:coarse){
+  .rc-ics,.text-link,[data-filter-group] button{min-height:44px}
+  .hotspot,.fz-spot{position:absolute}.hotspot::after,.fz-spot::after{content:"";position:absolute;inset:-7px}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+}
+@media(pointer:coarse) and (max-width:800px){.race-card{padding-bottom:70px}}
