@@ -4,7 +4,7 @@
      picture is downloaded again and an unchanged one never is.
    - Films, comics and other big files: saved once the visitor has opened them. */
 var NAME = 'arnan';
-var VERSION = '4cad1ca659';
+var VERSION = '6f39c6d9d6';
 var CLEAN = false;
 var OLD = ['ag-core-', 'ag-comics-', 'f1-core-', 'f1-video-'];
 // path: [fingerprint, group]  c = pages, code, fonts  p = pictures  d = documents  x = big files
@@ -98,7 +98,7 @@ var FILES = {
 "media/volcanoes.jpg": ["271263f194","p"],
 "passport.html": ["911636dccd","c"],
 "plan.html": ["f619dd2419","c"],
-"rwanda.html": ["a978666be8","c"],
+"rwanda.html": ["229116e8b3","c"],
 "style.css": ["dc4d4c14b2","c"],
 "tickets.html": ["ca73ce67db","c"],
 "tracker.html": ["be6e653fb3","c"],
