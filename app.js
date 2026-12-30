@@ -186,7 +186,7 @@
     if (isVideo) {
       // Phones get a lighter 960px encode (name-m.mp4); desktops get the full-quality file.
       const base = f.replace(/\.mp4$/i, '');
-      if (smallScreen) src = base + '-m.mp4';
+      if (smallScreen) src = base + (window.tvRatio && base === 'race-start' ? '-t.mp4' : '-m.mp4');
       x.poster = 'media/' + (e.dataset.poster || 'poster-' + base + '.jpg');
       x.muted = true; x.playsInline = true; x.loop = !scrub;
       x.preload = scrub || inHero || e.hasAttribute('data-eager') ? 'auto' : 'none';

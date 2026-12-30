@@ -4,15 +4,15 @@
      picture is downloaded again and an unchanged one never is.
    - Films, comics and other big files: saved once the visitor has opened them. */
 var NAME = 'arnan';
-var VERSION = '9cb60614d0';
+var VERSION = '50ac8c252c';
 var CLEAN = false;
 var OLD = ['ag-core-', 'ag-comics-', 'f1-core-', 'f1-video-'];
 // path: [fingerprint, group]  c = pages, code, fonts  p = pictures  d = documents  x = big files
 var FILES = {
-"app.js": ["1acfec8a26","c"],
-"board.html": ["2157a65d5e","c"],
-"calendar.html": ["01f88f86d5","c"],
-"drivers.html": ["b3bf9bf662","c"],
+"app.js": ["7a12cdad3f","c"],
+"board.html": ["ce11b2bf47","c"],
+"calendar.html": ["76cee49ba8","c"],
+"drivers.html": ["fc7db6f3f2","c"],
 "favicon.svg": ["16a499652d","c"],
 "fonts/barlow-condensed-latin-500-normal.woff2": ["460f141ec8","c"],
 "fonts/barlow-condensed-latin-600-normal.woff2": ["215a93c696","c"],
@@ -23,7 +23,7 @@ var FILES = {
 "fonts/barlow-latin-500-normal.woff2": ["cd759df8ef","c"],
 "fonts/barlow-latin-600-normal.woff2": ["4b52ddd483","c"],
 "fonts/barlow-latin-700-normal.woff2": ["2d797dd8b3","c"],
-"index.html": ["4bf9024b03","c"],
+"index.html": ["020f4ccbd5","c"],
 "js/board.js": ["ca6ba4f8d5","c"],
 "js/car3d.js": ["fac8bc5562","c"],
 "js/circuit3d.js": ["a10778a456","c"],
@@ -31,13 +31,13 @@ var FILES = {
 "js/learn.js": ["ccf7f27535","c"],
 "js/passport.js": ["2257c59a5b","c"],
 "js/plan.js": ["ec2c1dd5cc","c"],
-"js/pwa.js": ["55fb175224","c"],
+"js/pwa.js": ["432d408596","c"],
 "js/rwanda3d.js": ["8a89c3b58c","c"],
 "js/tracker.js": ["a9b66a8f97","c"],
-"js/tv.css": ["2d794c6505","c"],
-"js/tv.js": ["f8b40b9941","c"],
+"js/tv.css": ["30c627b0e7","c"],
+"js/tv.js": ["9a441328f5","c"],
 "js/watch.js": ["dabcae1e81","c"],
-"learn.html": ["8d8447f6f5","c"],
+"learn.html": ["586aa73317","c"],
 "manifest.webmanifest": ["45a7955139","c"],
 "media/car-front.jpg": ["56c6aaca7e","p"],
 "media/car-red-side.jpg": ["0b66a69448","p"],
@@ -88,6 +88,7 @@ var FILES = {
 "media/poster-intro-onboard.jpg": ["c34bcd76c1","p"],
 "media/poster-race-start.jpg": ["997b5f6404","p"],
 "media/race-start-m.mp4": ["ed46dc8c91","x"],
+"media/race-start-t.mp4": ["6e68f1916b","x"],
 "media/race-start.mp4": ["adb25e7e1b","x"],
 "media/team-astonmartin.jpg": ["16fedd8a42","p"],
 "media/team-ferrari.jpg": ["18eb1892b3","p"],
@@ -98,16 +99,16 @@ var FILES = {
 "media/track-map.jpg": ["a1e4f50b81","p"],
 "media/vip-lounge.jpg": ["39a392d258","p"],
 "media/volcanoes.jpg": ["271263f194","p"],
-"passport.html": ["9d6b58edee","c"],
-"plan.html": ["7c9a8d1778","c"],
-"rwanda.html": ["ac7021aac8","c"],
+"passport.html": ["f5b45bca90","c"],
+"plan.html": ["830904151d","c"],
+"rwanda.html": ["d1dc084b81","c"],
 "style.css": ["dc4d4c14b2","c"],
-"tickets.html": ["636b4a30f8","c"],
-"tracker.html": ["5b1956c2e3","c"],
+"tickets.html": ["102632d3a6","c"],
+"tracker.html": ["bbc1e412f0","c"],
 "vendor/ScrollTrigger.min.js": ["b5bb360661","c"],
 "vendor/gsap.min.js": ["3d1bea374a","c"],
 "vendor/lenis.min.js": ["b295e358fb","c"],
-"watch.html": ["6c1eeca382","c"]
+"watch.html": ["92561c5b55","c"]
 };
 
 var STORE = NAME + '-offline';
@@ -158,10 +159,12 @@ function saveAll(list) {
 }
 function group(g) { return Object.keys(FILES).filter(function (p) { return FILES[p][1] === g; }); }
 
-// Phone and computer versions of one picture or film: name-m, name-s and name.
+// Phone, TV and computer versions of one picture or film: name-m or name-s, name-t and name. small: true, false or 'tv'.
 function forScreen(list, small) {
   return list.filter(function (p) {
-    var m = /^(.*?)(-m)?(\.\w+)$/.exec(p);
+    var m = /^(.*?)(-m|-t)?(\.\w+)$/.exec(p);
+    if (m[2] === '-t' && (FILES[m[1] + m[3]] || FILES[m[1] + '-m' + m[3]])) return small === 'tv';
+    if (small === 'tv' && FILES[m[1] + '-t' + m[3]]) return false;
     if (m[2]) return small || !FILES[m[1] + m[3]];
     return !small || !(FILES[m[1] + '-m' + m[3]] || FILES[m[1] + '-s' + m[3]]);
   });
@@ -241,8 +244,8 @@ function fresh(req, p, page) {
 // A picture that was never saved: another size of it, or an empty one instead of a broken icon.
 function standIn(p, req) {
   if (req.destination !== 'image') return Response.error();
-  var m = /^(.*?)(-m|-s|-hd)?(\.\w+)$/.exec(p || ''), tries = [];
-  if (m) ['', '-hd', '-m', '-s'].forEach(function (s) { var q = m[1] + s + m[3]; if (q !== p && FILES[q]) tries.push(q); });
+  var m = /^(.*?)(-m|-s|-t|-hd)?(\.\w+)$/.exec(p || ''), tries = [];
+  if (m) ['', '-hd', '-t', '-m', '-s'].forEach(function (s) { var q = m[1] + s + m[3]; if (q !== p && FILES[q]) tries.push(q); });
   return tries.reduce(function (w, q) { return w.then(function (hit) { return hit || saved(q); }); }, Promise.resolve())
     .then(function (hit) {
       return hit || new Response('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="9"/>', { headers: { 'Content-Type': 'image/svg+xml' } });
