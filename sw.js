@@ -4,15 +4,15 @@
      picture is downloaded again and an unchanged one never is.
    - Films, comics and other big files: saved once the visitor has opened them. */
 var NAME = 'arnan';
-var VERSION = 'daac69297c';
+var VERSION = '9cb60614d0';
 var CLEAN = false;
 var OLD = ['ag-core-', 'ag-comics-', 'f1-core-', 'f1-video-'];
 // path: [fingerprint, group]  c = pages, code, fonts  p = pictures  d = documents  x = big files
 var FILES = {
 "app.js": ["1acfec8a26","c"],
-"board.html": ["3aab4b34e7","c"],
-"calendar.html": ["37cf84c0bd","c"],
-"drivers.html": ["6a0a8c9df0","c"],
+"board.html": ["2157a65d5e","c"],
+"calendar.html": ["01f88f86d5","c"],
+"drivers.html": ["b3bf9bf662","c"],
 "favicon.svg": ["16a499652d","c"],
 "fonts/barlow-condensed-latin-500-normal.woff2": ["460f141ec8","c"],
 "fonts/barlow-condensed-latin-600-normal.woff2": ["215a93c696","c"],
@@ -23,7 +23,7 @@ var FILES = {
 "fonts/barlow-latin-500-normal.woff2": ["cd759df8ef","c"],
 "fonts/barlow-latin-600-normal.woff2": ["4b52ddd483","c"],
 "fonts/barlow-latin-700-normal.woff2": ["2d797dd8b3","c"],
-"index.html": ["d1ca5e8c76","c"],
+"index.html": ["4bf9024b03","c"],
 "js/board.js": ["ca6ba4f8d5","c"],
 "js/car3d.js": ["fac8bc5562","c"],
 "js/circuit3d.js": ["a10778a456","c"],
@@ -35,9 +35,9 @@ var FILES = {
 "js/rwanda3d.js": ["8a89c3b58c","c"],
 "js/tracker.js": ["a9b66a8f97","c"],
 "js/tv.css": ["2d794c6505","c"],
-"js/tv.js": ["c7e6010a54","c"],
+"js/tv.js": ["f8b40b9941","c"],
 "js/watch.js": ["dabcae1e81","c"],
-"learn.html": ["3af4644f58","c"],
+"learn.html": ["8d8447f6f5","c"],
 "manifest.webmanifest": ["45a7955139","c"],
 "media/car-front.jpg": ["56c6aaca7e","p"],
 "media/car-red-side.jpg": ["0b66a69448","p"],
@@ -98,16 +98,16 @@ var FILES = {
 "media/track-map.jpg": ["a1e4f50b81","p"],
 "media/vip-lounge.jpg": ["39a392d258","p"],
 "media/volcanoes.jpg": ["271263f194","p"],
-"passport.html": ["625345717b","c"],
-"plan.html": ["41c59be796","c"],
-"rwanda.html": ["1f61e19852","c"],
+"passport.html": ["9d6b58edee","c"],
+"plan.html": ["7c9a8d1778","c"],
+"rwanda.html": ["ac7021aac8","c"],
 "style.css": ["dc4d4c14b2","c"],
-"tickets.html": ["969d371884","c"],
-"tracker.html": ["a206e25766","c"],
+"tickets.html": ["636b4a30f8","c"],
+"tracker.html": ["5b1956c2e3","c"],
 "vendor/ScrollTrigger.min.js": ["b5bb360661","c"],
 "vendor/gsap.min.js": ["3d1bea374a","c"],
 "vendor/lenis.min.js": ["b295e358fb","c"],
-"watch.html": ["19238ce3f3","c"]
+"watch.html": ["6c1eeca382","c"]
 };
 
 var STORE = NAME + '-offline';
