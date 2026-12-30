@@ -9,7 +9,7 @@
   const B = document.body;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const smallScreen = matchMedia('(max-width: 800px)').matches;
+  const smallScreen = matchMedia('(max-width: 800px)').matches || document.documentElement.classList.contains('tv'); // a TV gets the light films
   const G = window.gsap, ST = window.ScrollTrigger;
   const useGsap = !!(G && ST) && !reduce;
   if (useGsap) G.registerPlugin(ST);
